@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineStar - Hệ Thống Quản Trị &amp; Đặt Vé Xem Phim</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN cho biểu đồ Thống kê báo cáo -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Be Vietnam Pro & Merriweather -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Merriweather"', 'serif'],
+                    },
+                    colors: {
+                        cineBg: '#2c221f',
+                        cineFooter: '#382c29',
+                        cineHeader: '#7c7270',
+                        cineCard: '#6b605c',
+                        cinePanel: '#3b302c',
+                        cineRed: '#e61919',
+                        cinePill: '#CFE2F3',
+                        cinePillText: '#1A2B49',
+                        cineBlue: '#2B8CE6',
+                        cineAdminCard: '#8db0cc',
+                    }
+                }
+            }
+        }
+    </script>
+        <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body class="min-h-screen flex flex-col bg-[#2c221e] text-white selection:bg-[#2B8CE6] selection:text-white">
+
+    <!-- ==================== HEADER ==================== -->
+    <header id="main-header" class="sticky top-0 z-50 w-full transition-all border-b border-white/10 shadow-md"></header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="app-root" class="flex-1 w-full"></main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="main-footer" class="w-full bg-[#3a2e2a] border-t border-white/10 pt-10 pb-8 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 items-start mb-8">
+                <div class="flex flex-col items-center sm:items-start">
+                    <div class="cursor-pointer" onclick="navigate('home')" id="footer-logo-container"></div>
+                </div>
+                <div class="flex flex-col items-center sm:items-start space-y-2.5 font-serif text-sm text-gray-200">
+                    <button onclick="navigate('home')" class="hover:text-white hover:underline transition">Trang chủ</button>
+                    <button onclick="navigate('schedule')" class="hover:text-white hover:underline transition">Lịch chiếu</button>
+                    <button onclick="navigate('prices')" class="hover:text-white hover:underline transition">Giá vé</button>
+                </div>
+                <div class="flex flex-col items-center sm:items-start space-y-3 font-serif text-sm text-gray-200" id="footer-social-container"></div>
+                <div class="flex flex-col items-center sm:items-start font-serif text-sm text-gray-200 space-y-1.5">
+                    <div class="flex gap-2">
+                        <span class="text-gray-300">Liên hệ:</span>
+                        <div class="flex flex-col space-y-1">
+                            <span>0323851159</span>
+                            <span>0981633133</span>
+                            <span>0951625118</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-6 text-center font-serif text-xs sm:text-sm text-gray-300 space-y-1.5">
+                <p>Bản quyền thuộc CineStar.</p>
+                <p>Địa chỉ: Đường Nghiêm Xuân Yêm, phường Định Công / Đại Kim, quận Hoàng Mai, Hà Nội.</p>
+                <p>Copyright © 2026 CineStar. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL OVERLAY ==================== -->
+    <div id="modal-overlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div id="modal-content" class="relative w-full max-w-xl rounded-2xl bg-[#3a2e2a] border border-white/15 shadow-2xl overflow-hidden fade-in max-h-[92vh] overflow-y-auto"></div>
+    </div>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[110] flex flex-col gap-2 pointer-events-none"></div>
+
+        <script src="js/app.js"></script>
+</body>
+</html>
